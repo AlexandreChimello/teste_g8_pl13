@@ -2,6 +2,8 @@ package pt.ul.fc;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.beans.Transient;
+
 import org.junit.jupiter.api.Test;
 
 class SimulacaoTest {
@@ -33,4 +35,12 @@ class SimulacaoTest {
         assertTrue(bola.getY() >= Simulacao.RAIO, "y abaixo do limite: " + bola.getY());
         assertTrue(bola.getY() <= Simulacao.ALTURA - Simulacao.RAIO, "y acima do limite: " + bola.getY());
     }
+    @Test
+    void bolaSalta(){
+        Simulacao simulacao = novaSimulacao();
+        Bola bola = simulacao.getBola();
+        assertTrue(bola.getVy() > 0);
+    }
+
+
 }
